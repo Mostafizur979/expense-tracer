@@ -1,0 +1,29 @@
+/* global jest */
+// Animations have no native side in tests, so values jump to their end at once. Lists only what the app
+// uses; the mock shipped with react-native-reanimated 4.7 does not load without its native part.
+jest.mock('react-native-worklets', () => ({ scheduleOnRN: (fn, ...args) => fn(...args) }));
+jest.mock('react-native-reanimated', () => {
+  const { useState } = require('react');
+  const { View } = require('react-native');
+  const box = (initial) => {
+    let value = initial;
+    return { get: () => value, set: (next) => (value = typeof next === 'function' ? next(value) : next) };
+  };
+  const effect = new Proxy({}, { get: (_, name) => (name === '$$typeof' ? undefined : () => effect) });
+  return {
+    __esModule: true,
+    default: { View, createAnimatedComponent: (component) => component },
+    useSharedValue: (initial) => useState(() => box(initial))[0],
+    useAnimatedStyle: (style) => style(),
+    withTiming: (to, _options, done) => {
+      done?.(true);
+      return to;
+    },
+    withRepeat: (value) => value,
+    cancelAnimation: () => {},
+    Easing: { out: (f) => f, in: (f) => f, cubic: (x) => x, quad: (x) => x, linear: (x) => x },
+    FadeIn: effect,
+    FadeInDown: effect,
+    FadeOutDown: effect,
+  };
+});

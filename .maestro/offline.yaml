@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: Everything works in airplane mode
+---
+- runFlow: start.yaml
+- setAirplaneMode: enabled
+- tapOn: "Add income"
+- tapOn: "Amount (৳)"
+- inputText: "500"
+- hideKeyboard
+- tapOn: "Salary"
+- tapOn: "Add income ৳500.00"
+- stopApp
+- launchApp
+- tapOn: "Tap to see balance"
+- assertVisible: "৳500.00"
+- setAirplaneMode: disabled

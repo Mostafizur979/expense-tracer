@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: Income and expense change the balance, also after a restart
+---
+- runFlow: start.yaml
+- tapOn: "Add income"
+- tapOn: "Amount (৳)"
+- inputText: "1000"
+- hideKeyboard
+- tapOn: "Salary"
+- tapOn: "Add income ৳1,000.00"
+- assertVisible: "Income added"
+- tapOn: "Add expense"
+- tapOn: "Amount (৳)"
+- inputText: "250.50"
+- hideKeyboard
+- tapOn: "Food"
+- tapOn: "Add expense ৳250.50"
+- tapOn: "Tap to see balance"
+- assertVisible: "৳749.50"
+- stopApp
+- launchApp
+- tapOn: "Tap to see balance"
+- assertVisible: "৳749.50"

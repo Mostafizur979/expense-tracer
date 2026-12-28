@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: Language and appearance survive a restart
+---
+- runFlow: start.yaml
+- tapOn: "Settings"
+- tapOn: "General"
+- tapOn: "বাংলা"
+- assertVisible: "সাধারণ"
+- back
+- tapOn: "চেহারা"
+- tapOn: "নীল"
+- tapOn: "ডার্ক"
+- stopApp
+- launchApp
+- assertVisible: "ব্যালেন্স দেখুন"

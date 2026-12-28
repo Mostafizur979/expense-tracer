@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Post a voucher and reverse it
+---
+- runFlow: start.yaml
+- tapOn: "Journal voucher"
+- tapOn: "Amount (৳)"
+- inputText: "75"
+- hideKeyboard
+- tapOn: "Debit account.*"
+- tapOn: "Cash"
+- tapOn: "Credit account.*"
+- scrollUntilVisible:
+    element: "Salary"
+- tapOn: "Salary"
+- tapOn: "Post voucher.*"
+- assertVisible: "Voucher posted"
+- tapOn: "Transactions"
+- tapOn: "JV-.*"
+- scrollUntilVisible:
+    element: "Reverse"
+- tapOn: "Reverse"
+- assertVisible: "Reverse this voucher?"
+- tapOn:
+    text: "Reverse"
+    index: 1
+- assertVisible: "Voucher reversed"

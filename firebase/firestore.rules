@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /users/{uid} {
+      function owner()    { return request.auth != null && request.auth.uid == uid; }
+      function next()     { return request.resource.data; }
+      function deleting() { return exists(/databases/$(db)/documents/users/$(uid)/meta/deletion); }
+      // Each commit advances the head by one, and every document in it carries that number.
+      function stamped()  {
+        return next().seq == getAfter(/databases/$(db)/documents/users/$(uid)/meta/sync).data.seq
+            && next().seq == get(/databases/$(db)/documents/users/$(uid)/meta/sync).data.seq + 1
+            && next().opId is string;
+      }
+      function bumped()   { return next().rev == resource.data.rev + 1; }
+      function changed()  { return next().diff(resource.data).affectedKeys(); }
+
+      function text(d, field, max) { return !(field in d) || (d[field] is string && d[field].size() <= max); }
+      function whole(d, field) { return !(field in d) || d[field] is int; }
+      function day(d, field) { return d[field] is string && d[field].matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'); }
+      function valid(c, d) {
+        return c == 'ledgerAccounts' ? d.kind in ['account', 'category', 'system']
+              && d['class'] in ['asset', 'liability', 'equity', 'income', 'expense']
+              && text(d, 'name', 60) && d.currency.size() == 3 && whole(d, 'creditLimitMinor')
+          : c == 'contacts' ? d.fullName is string && text(d, 'fullName', 100) && text(d, 'phone', 30)
+              && text(d, 'email', 320) && text(d, 'address', 300) && text(d, 'notes', 1000)
+          : c == 'loans' ? d.direction in ['received', 'provided'] && d.contactId is string
+              && day(d, 'dueDate') && text(d, 'note', 500)
+          : c == 'attachments' ? d.ownerType in ['transaction', 'loan', 'contact', 'profile'] && d.ownerId is string
+              && d.byteSize is int && d.byteSize <= 5 * 1024 * 1024
+          : c == 'profile' ? text(d, 'fullName', 100) && text(d, 'phone', 30)
+          : c == 'budgets' ? d.limitMinor is int && d.limitMinor >= 0 && text(d, 'categoryId', 200)
+              && d.effectiveMonth is string && d.effectiveMonth.matches('[0-9]{4}-[0-9]{2}')
+              && d.id == 'bud_' + d.get('categoryId', 'all') + '_' + d.effectiveMonth
+          : c == 'settings' ? d.id in ['currency', 'default_account'] && text(d, 'value', 200)
+          : false;
+      }
+
+      match /meta/sync {
+        allow read: if owner();
+        allow create: if owner() && next().seq == 0;
+        allow update: if owner() && next().seq == resource.data.seq + 1;
+        allow delete: if owner() && deleting();
+      }
+      match /meta/deletion { allow read, write: if owner(); }
+
+      match /ops/{opId} {
+        allow read: if owner();
+        allow create: if owner() && stamped() && next().opId == opId;
+        allow delete: if owner() && deleting();
+      }
+
+      match /transactions/{id} {
+        function amt(l, i) { return l.size() > i ? l[i].m : 0; }
+        function balanced(l) {
+          return l.size() >= 2 && l.size() <= 10
+            && amt(l,0)+amt(l,1)+amt(l,2)+amt(l,3)+amt(l,4)
+              +amt(l,5)+amt(l,6)+amt(l,7)+amt(l,8)+amt(l,9) == 0;
+        }
+        allow read: if owner();
+        allow create: if owner() && stamped() && next().rev == 1 && next().id == id && balanced(next().lines)
+          && day(next(), 'txnDate') && text(next(), 'note', 500) && text(next(), 'referenceNo', 60)
+          && (next().type == 'reversal') == (id == 'rev_' + next().get('reversesId', ''));
+        allow update: if owner() && stamped() && bumped()
+          && text(next(), 'note', 500) && text(next(), 'referenceNo', 60)
+          && changed().hasOnly(['note', 'referenceNo', 'updatedAt', 'rev', 'seq', 'opId']);
+        allow delete: if owner() && deleting();
+      }
+
+      match /{col}/{id} {
+        allow read: if owner() && col in mutable();
+        allow create: if owner() && col in mutable() && stamped() && next().rev == 1 && next().id == id && valid(col, next());
+        allow update: if owner() && col in mutable() && stamped() && bumped() && valid(col, next()) && !changed().hasAny(fixed(col))
+          && (col != 'ledgerAccounts' || !changed().hasAny(['currency']) || withSetting());
+        allow delete: if owner() && col in mutable() && deleting();
+      }
+      // An account's currency changes only together with the user's currency. The app allows that before the first record.
+      function withSetting() {
+        return getAfter(/databases/$(db)/documents/users/$(uid)/settings/currency).data.value == next().currency
+            && getAfter(/databases/$(db)/documents/users/$(uid)/settings/currency).data.seq == next().seq;
+      }
+      function mutable() { return ['profile','settings','ledgerAccounts','contacts','loans','budgets','attachments']; }
+      function fixed(c) {
+        return c == 'ledgerAccounts' ? ['kind','class','createdAt']
+             : c == 'loans' ? ['direction','contactId','createdAt'] : ['createdAt'];
+      }
+    }
+  }
+}

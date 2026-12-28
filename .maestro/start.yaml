@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: Start with empty records
+tags: [helper]
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- tapOn: "Continue without an account (development)"
+- assertVisible: "Tap to see balance"

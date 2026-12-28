@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: Borrow, repay in two parts, see Paid
+---
+- runFlow: start.yaml
+- tapOn: "Receive loan"
+- tapOn: "Full name"
+- inputText: "Karim"
+- tapOn: "Phone number"
+- inputText: "01700000000"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Amount (৳)"
+- tapOn: "Amount (৳)"
+- inputText: "100"
+- hideKeyboard
+- tapOn: "Receive loan ৳100.00"
+- tapOn:
+    text: "Cancel"
+    optional: true
+- assertVisible: "Active"
+- tapOn: "Repay"
+- tapOn: "Amount (৳)"
+- eraseText
+- inputText: "40"
+- hideKeyboard
+- tapOn: "Repay ৳40.00"
+- assertVisible: "Partially paid"
+- tapOn: "Repay"
+- tapOn: "Repay ৳60.00"
+- assertVisible: "Paid"
