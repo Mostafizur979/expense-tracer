@@ -1,6 +1,6 @@
 # Firebase Setup
 
-**Status: not started.** No Firebase project has been created or accessed. Steps marked **Owner** need the project owner's Google sign-in. Nobody should send a password, token or service account key to an assistant or put one in this repository.
+**Status: one project exists** with sign-in and Firestore (region `africa-south1`), and its database rules are online since 2026-12-29. Cloud Storage and a separate `prod` project are not set up. Steps marked **Owner** need the project owner's Google sign-in. Nobody should send a password, token or service account key to an assistant or put one in this repository.
 
 The owner has named the Google account to use. It is intentionally not written here; ask the owner.
 
@@ -45,7 +45,7 @@ Without Blaze, leave `EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET` empty. Receipts then 
 
 ## 4. Command line and emulator (Sprint 1)
 
-The emulator needs a JDK. Install version 21 or later, since Firebase has announced that the Firestore emulator will require it. Then the owner signs in, which opens a browser:
+The emulator needs Java. The test commands use `firebase-tools` 15.40.0, which runs on Java 21. Version 16 needs Java 25, so upgrade both together. Then the owner signs in, which opens a browser:
 
 ```powershell
 npx firebase-tools@latest login
@@ -60,10 +60,10 @@ npm run test:rules
 
 ## 5. Deploying rules
 
-Only after the rule tests pass, first to `dev`, then to `prod`, each time with the owner's approval:
+Only after the rule tests pass, first to `dev`, then to `prod`, each time with the owner's approval. Add `storage` to `--only` once Cloud Storage exists. There are no composite indexes.
 
 ```powershell
-npx firebase-tools@latest deploy --only firestore:rules,firestore:indexes,storage --project dev
+npx firebase-tools@latest deploy --only firestore:rules --project YOUR_PROJECT_ID
 ```
 
 ## 6. Usage rules

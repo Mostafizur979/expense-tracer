@@ -17,7 +17,7 @@ const KNOB = 32;
 const INSET = 4;
 const DURATION = motion.standard * 1.5;
 
-/** White pill on the colored header. A tap slides the knob across and uncovers the amount. */
+/** Pill on the colored header. A tap slides the knob across and uncovers the amount. */
 export function BalancePill({ value, visible, onToggle }: Props) {
   const t = useT();
   const { colors } = useTheme();
@@ -36,8 +36,8 @@ export function BalancePill({ value, visible, onToggle }: Props) {
       accessibilityHint={visible ? t('home.hideBalance') : undefined}
       hitSlop={6}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-      // White in both schemes, like the text on the header.
-      style={{ height: KNOB + INSET * 2, width: '100%', maxWidth: 220, borderRadius: radius.pill, backgroundColor: '#FFFFFF', overflow: 'hidden' }}>
+      // The color of the text on the header, usually white.
+      style={{ height: KNOB + INSET * 2, width: '100%', maxWidth: 220, borderRadius: radius.pill, backgroundColor: colors.onHero, overflow: 'hidden' }}>
       <Animated.View style={[layer, { paddingLeft: KNOB + INSET + space.s, paddingRight: space.s }, prompt]}>
         <Text variant="label" color="hero" weight={600} numberOfLines={1}>
           {visible ? '' : t('home.showBalance')}

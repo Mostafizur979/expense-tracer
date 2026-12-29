@@ -1,6 +1,8 @@
-import { SymbolView } from 'expo-symbols';
+import { View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
-import { type IconName, ICONS } from '@/constants/icons';
+import { ICON_PATHS } from '@/constants/icon-paths';
+import type { IconName } from '@/constants/icons';
 import type { ColorName } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
@@ -10,13 +12,15 @@ type Props = { name: IconName; size?: number; color?: ColorName; /** A raw color
 export function Icon({ name, size = 24, color = 'text', tint }: Props) {
   const { colors } = useTheme();
   return (
-    <SymbolView
-      name={ICONS[name]}
-      size={size}
-      tintColor={tint ?? colors[color]}
-      style={{ width: size, height: size }}
+    <View
+      pointerEvents="none"
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-    />
+      style={{ width: size, height: size, flexShrink: 0 }}>
+      <Svg width={size} height={size} viewBox="0 0 24 24">
+        <Path d={ICON_PATHS[name]} fill={tint ?? colors[color]} />
+      </Svg>
+    </View>
   );
 }

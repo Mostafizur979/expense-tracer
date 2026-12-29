@@ -1,6 +1,5 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 
-import { ICONS } from '@/constants/icons';
 import { TABS } from '@/constants/tabs';
 import { useT } from '@/i18n';
 import { useTheme } from '@/theme/use-theme';
@@ -16,9 +15,9 @@ export default function TabsLayout() {
       iconColor={{ default: colors.textSecondary, selected: colors.primary }}
       labelStyle={{ default: { color: colors.textSecondary }, selected: { color: colors.primary } }}
       labelVisibilityMode="labeled">
-      {TABS.map(({ name, key }) => (
+      {TABS.map(({ name, key, sf, md }) => (
         <NativeTabs.Trigger key={name} name={name}>
-          <NativeTabs.Trigger.Icon sf={ICONS[key].ios} md={ICONS[key].android} />
+          <NativeTabs.Trigger.Icon sf={sf} md={md} />
           <NativeTabs.Trigger.Label>{t(`tabs.${key}`)}</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>
       ))}

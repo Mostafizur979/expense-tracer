@@ -17,6 +17,14 @@ test('a change is stored and comes back after a restart', async () => {
   expect(usePreferences.getState()).toMatchObject({ palette: 'blue', mode: 'dark', fontScale: 1.3 });
 });
 
+test('a custom color comes back after a restart, and a damaged one does not break the theme', async () => {
+  await usePreferences.getState().update({ palette: 'custom', customColor: '#12AB34' });
+  usePreferences.setState({ palette: 'teal', customColor: '#000000' });
+  await usePreferences.getState().load();
+  expect(usePreferences.getState()).toMatchObject({ palette: 'custom', customColor: '#12AB34' });
+  expect(preferencesSchema.parse({ palette: 'custom', customColor: 'red' })).toMatchObject({ palette: 'custom', customColor: '#FF7A00' });
+});
+
 test('an unknown value falls back alone', () => {
   expect(preferencesSchema.parse({ palette: 'pink', mode: 'dark' })).toMatchObject({ palette: 'magenta', mode: 'dark' });
 });

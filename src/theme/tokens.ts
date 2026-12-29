@@ -1,3 +1,5 @@
+import { contrast, mix, shadeUntil, textOn } from './color';
+
 /** Contrast of every pair is listed in docs/DESIGN_SYSTEM.md. Light needs white text, dark needs dark text. */
 export const PALETTES = {
   magenta: { light: '#D4145F', dark: '#F9A8D4' },
@@ -8,6 +10,9 @@ export const PALETTES = {
   amber: { light: '#92400E', dark: '#FCD34D' },
   slate: { light: '#334155', dark: '#CBD5E1' },
 } as const;
+
+/** Where the color picker starts. */
+export const DEFAULT_CUSTOM = '#FF7A00';
 
 export type PaletteName = keyof typeof PALETTES;
 export const PALETTE_NAMES = Object.keys(PALETTES) as [PaletteName, ...PaletteName[]];
@@ -76,16 +81,38 @@ export const ENTITY_COLOR_NAMES = Object.keys(ENTITY_COLORS) as [EntityColor, ..
 export const entityColor = (key: string | null | undefined, scheme: Scheme): string =>
   ENTITY_COLORS[key && Object.hasOwn(ENTITY_COLORS, key) ? (key as EntityColor) : 'gray'][scheme];
 
-export function colorsFor(scheme: Scheme, palette: PaletteName) {
-  const primary = PALETTES[palette][scheme];
+const SOFT = { light: '1A', dark: '29' } as const;
+
+/** The user's color can be anything, so text and icons take its nearest shade that can be read. */
+function readable(color: string, scheme: Scheme): string {
+  const { background, surface } = SEMANTIC[scheme];
+  const tint = parseInt(SOFT[scheme], 16) / 255;
+  return shadeUntil(color, scheme === 'light' ? '#000000' : '#FFFFFF', (shade) =>
+    [background, surface, mix(surface, shade, tint)].every((back) => contrast(shade, back) >= 4.5)
+  );
+}
+
+/** A pale color still shows on white, such as yellow, but a dark one is lost on a dark card. */
+const VISIBLE = { light: 1.05, dark: 1.5 } as const;
+
+export function colorsFor(scheme: Scheme, palette: PaletteName | 'custom', custom: string = DEFAULT_CUSTOM) {
+  const hero = palette === 'custom' ? custom : PALETTES[palette].light;
+  const primary = palette === 'custom' ? readable(custom, scheme) : PALETTES[palette][scheme];
+  // Filled controls show the chosen color itself, unless it would vanish on the card.
+  const exact = palette === 'custom' && contrast(custom, SEMANTIC[scheme].surface) >= VISIBLE[scheme];
+  const fill = exact ? custom : primary;
   return {
     ...SEMANTIC[scheme],
     primary,
+    fill,
+    onFill: exact ? textOn(fill) : SEMANTIC[scheme].onPrimary,
     /** Tinted background behind icons and selected items. */
-    primarySoft: `${primary}${scheme === 'light' ? '1A' : '29'}`,
-    /** The large header stays strong in both schemes, always with white text. */
-    hero: PALETTES[palette].light,
-    onHero: '#FFFFFF',
+    primarySoft: `${primary}${SOFT[scheme]}`,
+    /** The large header keeps the chosen color in both schemes. Its text is white, or black on a light color. */
+    hero: hero as string,
+    onHero: textOn(hero),
+    /** On the black background behind a photo. */
+    onPhoto: '#FFFFFF',
   };
 }
 

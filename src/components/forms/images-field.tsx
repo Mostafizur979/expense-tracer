@@ -53,7 +53,7 @@ export function ImageStrip({ images, onRemove }: { images: readonly Shown[]; onR
       ))}
       <Modal visible={open !== null} animationType="fade" onRequestClose={() => setOpen(null)}>
         <View style={{ flex: 1, backgroundColor: '#000000', paddingTop: insets.top }}>
-          <IconButton icon="close" label={t('common.close')} color="onHero" onPress={() => setOpen(null)} />
+          <IconButton icon="close" label={t('common.close')} color="onPhoto" onPress={() => setOpen(null)} />
           {open && <Image source={{ uri: open }} style={{ flex: 1 }} contentFit="contain" />}
         </View>
       </Modal>

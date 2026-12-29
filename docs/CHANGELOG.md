@@ -5,12 +5,18 @@ Newest first. One entry per user-visible or architectural change.
 ## Unreleased
 
 ### Fixed
+- 2026-12-29: The Firestore rule tests ran for the first time: 9 of 9 pass after correcting one test. The rules did not change.
+- 2026-12-29: Icons sit in the center of their box on every screen, independent of the phone's font size.
 - 2026-12-28: Disabled buttons looked enabled. Rows without an action were announced as disabled buttons by screen readers.
 
 ### Changed
+- 2026-12-29: One filled icon set on all platforms. Clearer icons for income, expense, transfer, budgets, due dates, repayments and going to the previous month.
 - 2026-12-28: New look: vivid magenta by default, sliding balance pill, four icons per row, one button standard, and animations for presses, pages, sheets and dialogs.
 
 ### Added
+- 2026-12-29: The Firestore rules are online in the owner's project (region `africa-south1`), and records sync to it.
+- 2026-12-29: Any color as the theme color, with a picker, a color code and a preview in light and dark.
+- 2026-12-28: First installable test APK (1.0.0, version code 1), built with `npx eas-cli@latest build -p android -e preview`. `.easignore` replaces `.gitignore` for the upload so that `.env` reaches the build.
 - 2026-12-28: Sprint 12 preparation: own app icon, splash image and store graphic; drafts of the privacy policy, deletion page and store listing; release guide.
 - 2026-12-28: Sprint 11: test report, journeys for a real device, a test that opens every screen in both languages, faster period reports.
 - 2026-12-28: Sprint 10: Bangla, settings pages, default account, currency choice before the first record, full export as JSON, account deletion, a question before leaving a form with changes.

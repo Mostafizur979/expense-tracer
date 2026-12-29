@@ -56,7 +56,7 @@ export function DateField({ label, value, onChange, max, placeholder = '', clear
       />
       <Sheet visible={open} title={label} onClose={() => setOpen(false)}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <IconButton icon="back" label={t('date.previous')} onPress={() => setMonth(addMonths(month, -1))} />
+          <IconButton icon="previous" label={t('date.previous')} onPress={() => setMonth(addMonths(month, -1))} />
           <Text variant="heading" align="center" style={{ flex: 1 }} accessibilityLiveRegion="polite">
             {t(`month.${Number(month.slice(5, 7))}` as TextKey)} {digits(month.slice(0, 4))}
           </Text>
@@ -92,11 +92,11 @@ export function DateField({ label, value, onChange, max, placeholder = '', clear
                     borderRadius: radius.pill,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: selected ? colors.primary : 'transparent',
+                    backgroundColor: selected ? colors.fill : 'transparent',
                     borderWidth: day === today && !selected ? 1 : 0,
                     borderColor: colors.primary,
                   }}>
-                  <Text variant="label" color={selected ? 'onPrimary' : 'text'}>
+                  <Text variant="label" color={selected ? 'onFill' : 'text'}>
                     {digits(String(Number(day.slice(8))))}
                   </Text>
                 </View>

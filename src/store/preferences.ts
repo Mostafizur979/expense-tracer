@@ -6,13 +6,15 @@ import { DATE_FORMATS, WEEK_STARTS } from '@/domain/dates';
 import { ADVANCE_DAYS, type ReminderRules } from '@/domain/reminders';
 import { LANGUAGES } from '@/i18n/languages';
 import { FONT_NAMES, loadFont } from '@/theme/fonts';
-import { FONT_SCALES, PALETTE_NAMES } from '@/theme/tokens';
+import { DEFAULT_CUSTOM, FONT_SCALES, PALETTE_NAMES } from '@/theme/tokens';
 
 export const MODES = ['system', 'light', 'dark'] as const;
 
 /** Each field falls back on its own, so one unknown value never resets the others. */
 export const preferencesSchema = z.object({
-  palette: z.enum(PALETTE_NAMES).catch('magenta'),
+  palette: z.enum([...PALETTE_NAMES, 'custom']).catch('magenta'),
+  /** Used while the palette is custom, and kept when another one is chosen. */
+  customColor: z.string().regex(/^#[0-9A-F]{6}$/).catch(DEFAULT_CUSTOM),
   mode: z.enum(MODES).catch('system'),
   font: z.enum(FONT_NAMES).catch('system'),
   fontScale: z.literal(FONT_SCALES).catch(1),

@@ -43,6 +43,7 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
 
 export default function RootLayout() {
   const t = useT();
+  const { colors } = useTheme();
   const load = usePreferences((s) => s.load);
   const status = useSession((s) => s.status);
   const unreadable = useSession((s) => s.unreadable);
@@ -83,7 +84,7 @@ export default function RootLayout() {
   const signedIn = status === 'signedIn';
   return (
     <>
-      <StatusBar style="light" />
+      <StatusBar style={colors.onHero === '#FFFFFF' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
         <Stack.Protected guard={signedIn}>
           <Stack.Screen name="(app)" />

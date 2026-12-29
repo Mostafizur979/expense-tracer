@@ -173,7 +173,7 @@ function Recently({ visible, onShow }: { visible: boolean; onShow: () => void })
     return (
       <Card>
         <Text variant="heading">{title}</Text>
-        <Button kind="ghost" size="small" icon="show" label={t('home.showChart')} onPress={onShow} />
+        <Button kind="ghost" size="small" icon="reports" label={t('home.showChart')} onPress={onShow} />
       </Card>
     );
   }

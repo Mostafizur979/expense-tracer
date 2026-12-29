@@ -61,7 +61,7 @@ export function ReportsScreen() {
       action={<IconButton icon="share" label={t('export.csv')} color="onHero" disabled={exporting.busy} onPress={() => exporting.csv({ ...NO_FILTER, ...range })} />}>
       <Segmented label={t('report.period')} value={kind} onChange={setKind} options={PERIODS.map((value) => ({ value, label: t(`period.${value}`) }))} />
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <IconButton icon="back" label={t('report.earlier')} onPress={() => setAnchor(movePeriod(kind, range.from, -1))} />
+        <IconButton icon="previous" label={t('report.earlier')} onPress={() => setAnchor(movePeriod(kind, range.from, -1))} />
         <Text variant="heading" align="center" accessibilityLiveRegion="polite" style={{ flex: 1 }}>
           {labels.period(kind, range)}
         </Text>

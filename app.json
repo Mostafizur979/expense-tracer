@@ -70,7 +70,11 @@
       "bundler": "metro"
     },
     "extra": {
-      "privacyUrl": ""
-    }
+      "privacyUrl": "",
+      "eas": {
+        "projectId": "81b3653a-6e5a-445c-9e3a-cc8d7291fb7c"
+      }
+    },
+    "owner": "mostafizur4130"
   }
 }

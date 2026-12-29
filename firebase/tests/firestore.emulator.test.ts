@@ -123,9 +123,14 @@ test('records can be deleted only while the account is being deleted, and then c
   await assertFails(deleteDoc(at(alice, 'ledgerAccounts/acc_cash')));
   await assertFails(deleteDoc(at(alice, 'meta/sync')));
   await eraseRecords(createFirestoreEraser(alice, null, 'alice'));
-  for (const name of ['transactions', 'ledgerAccounts', 'budgets', 'profile', 'settings', 'ops', 'meta']) {
+  for (const name of ['transactions', 'ledgerAccounts', 'budgets', 'profile', 'settings', 'ops']) {
     expect((await getDocs(collection(alice, `users/alice/${name}`))).size).toBe(0);
   }
+  // Nobody may list this one, so look past the rules.
+  await assertFails(getDocs(collection(alice, 'users/alice/meta')));
+  await env.withSecurityRulesDisabled(async (admin) => {
+    expect((await getDocs(collection(admin.firestore() as unknown as Firestore, 'users/alice/meta'))).size).toBe(0);
+  });
   await phone.close();
 });
 

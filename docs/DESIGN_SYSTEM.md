@@ -18,7 +18,17 @@ The user picks one. Ratios are measured: light is white text on the color, dark 
 
 Magenta gives the bKash feeling the owner asked for without using bKash's own pink (D-21). `src/theme/tokens.test.ts` checks every pair in this file.
 
-The header (`hero`) uses the light value in both schemes, always with white text.
+The header (`hero`) uses the light value of these colors in both schemes, with white text.
+
+**Custom** accepts any color (D-28), chosen in `features/settings/color-picker.tsx`. `colorsFor` derives the rest:
+
+| Token | Custom color |
+|---|---|
+| `hero`, `fill` | Exactly as chosen. `fill` uses `primary` when the color would vanish on a card, such as white in light mode |
+| `onHero`, `onFill` | White where it is readable, otherwise black |
+| `primary` | The nearest shade that reaches 4.5 on every background |
+
+So never assume that text on the header is white: use `onHero`. On a photo use `onPhoto`. Tests check random colors in both schemes.
 
 ## 2. Semantic colors
 
@@ -75,7 +85,7 @@ Amounts use tabular figures. The size preference multiplies by 0.9, 1, 1.15 or 1
 
 ## 5. Icons
 
-One set through `expo-symbols`, already installed: SF Symbols on iOS and Material Symbols on Android. The database stores our own key, such as `food`, which maps to platform names in one file. Category and account colors come from a fixed set of 12, shown as an icon on a tinted circle.
+One set on all platforms: filled Material Symbols, drawn as vectors and centered on what is visible (D-27). To add or change one, edit the list in `scripts/make-icons.mjs` and run `node scripts/make-icons.mjs`. The database stores our own key, such as `food`. Give a box an even size and an even icon, center both ways, and avoid icons with a dollar sign. Category and account colors come from a fixed set of 12, shown as an icon on a tinted circle.
 
 ## 6. Components
 

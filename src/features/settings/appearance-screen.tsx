@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Button } from '@/components/common/button';
@@ -16,12 +17,14 @@ import { FONT_NAMES } from '@/theme/fonts';
 import { FONT_SCALES, PALETTE_NAMES, PALETTES, space } from '@/theme/tokens';
 
 import { Choice, useChoose } from './choice';
+import { ColorPicker } from './color-picker';
 
 export function AppearanceScreen() {
   const t = useT();
   const digits = useDigits();
   const preferences = usePreferences();
   const choose = useChoose();
+  const [picking, setPicking] = useState(false);
   return (
     <Screen title={t('settings.appearance')} leave="back">
       <Card style={{ gap: space.m }}>
@@ -36,6 +39,7 @@ export function AppearanceScreen() {
           {PALETTE_NAMES.map((palette) => (
             <Chip key={palette} label={t(`palette.${palette}`)} swatch={PALETTES[palette].light} selected={preferences.palette === palette} onPress={() => choose({ palette })} />
           ))}
+          <Chip label={t('palette.custom')} swatch={preferences.customColor} selected={preferences.palette === 'custom'} onPress={() => setPicking(true)} />
         </Choice>
         <View style={{ gap: space.s }}>
           <Text variant="label" color="textSecondary">
@@ -54,6 +58,15 @@ export function AppearanceScreen() {
           ))}
         </Choice>
       </Card>
+      <ColorPicker
+        visible={picking}
+        value={preferences.customColor}
+        onClose={() => setPicking(false)}
+        onChoose={(customColor) => {
+          choose({ palette: 'custom', customColor });
+          setPicking(false);
+        }}
+      />
     </Screen>
   );
 }

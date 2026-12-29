@@ -19,7 +19,7 @@ type Props = {
 export function Avatar({ id, fileName, size = 52, tinted = false }: Props) {
   const { colors } = useTheme();
   const uri = useLocalImage(id, fileName);
-  const circle = { width: size, height: size, borderRadius: radius.pill, backgroundColor: tinted ? colors.primarySoft : '#FFFFFF' } as const;
+  const circle = { width: size, height: size, borderRadius: radius.pill, backgroundColor: tinted ? colors.primarySoft : colors.onHero } as const;
   if (uri) return <Image source={{ uri }} style={circle} contentFit="cover" transition={motion.standard} />;
   return (
     <View style={[circle, { alignItems: 'center', justifyContent: 'center' }]}>

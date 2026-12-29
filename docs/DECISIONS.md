@@ -103,3 +103,9 @@ They happen while the user is saving an expense, so a system notification would 
 
 ### D-26 No over-the-air updates in version 1
 `expo-updates` is not installed. Every change goes through a store build. An update that could change ledger or sync code without a review is a risk we do not need yet. **Revisit** when a quick fix is needed more often than once a month.
+
+### D-27 Icons are vector shapes, not characters of a font
+`expo-symbols` draws Android icons as text. They grow with the phone's font size and carry the text's padding, so they left the center of their box. `Icon` now draws shapes with `react-native-svg`, taken from the filled Material Symbols by `scripts/make-icons.mjs`, which centers each one. iOS shows the same icons. Only the tab bar, which the phone draws itself, still names icons of the system sets.
+
+### D-28 Any theme color, with readable text
+The user can pick any color. The header and filled buttons use it exactly, with white or black text on it. Small text and icons take its nearest shade with a contrast of 4.5. The choice stays on the device (D-24).

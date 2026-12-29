@@ -52,7 +52,7 @@ export function IconColorPicker({ icons, icon, color, onIcon, onColor }: Props) 
                   width: 34, height: 34, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center',
                   backgroundColor: entityColor(name, scheme),
                 }}>
-                {name === color && <Icon name="check" size={20} color="onPrimary" />}
+                {name === color && <Icon name="selected" size={20} color="onPrimary" />}
               </View>
             </Pressable>
           ))}

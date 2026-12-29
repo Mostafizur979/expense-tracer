@@ -71,8 +71,8 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "test:auth": "npx firebase-tools@16.0.1 emulators:exec --only auth --project demo-expense \"npx jest -c jest.emulator.config.js auth\"",
-    "test:rules": "npx firebase-tools@16.0.1 emulators:exec --only firestore --project demo-expense \"npx jest -c jest.emulator.config.js firestore\""
+    "test:auth": "npx firebase-tools@15.40.0 emulators:exec --only auth --project demo-expense \"npx jest -c jest.emulator.config.js auth\"",
+    "test:rules": "npx firebase-tools@15.40.0 emulators:exec --only firestore --project demo-expense \"npx jest -c jest.emulator.config.js firestore\""
   },
   "private": true,
   "jest": {
@@ -92,7 +92,9 @@
           "<rootDir>/src/domain",
           "<rootDir>/src/database",
           "<rootDir>/src/services",
-          "<rootDir>/src/i18n"
+          "<rootDir>/src/i18n",
+          "<rootDir>/src/constants",
+          "<rootDir>/src/theme"
         ],
         "transform": {
           "\\.[jt]sx?$": [
@@ -115,8 +117,7 @@
         "roots": [
           "<rootDir>/src/components",
           "<rootDir>/src/features",
-          "<rootDir>/src/store",
-          "<rootDir>/src/theme"
+          "<rootDir>/src/store"
         ],
         "setupFiles": [
           "<rootDir>/jest.setup.ui.js"

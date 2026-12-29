@@ -28,7 +28,7 @@ export function BudgetsScreen() {
   return (
     <Screen title={t('budget.title')} leave="back" action={<IconButton icon="add" label={t('budget.add')} color="onHero" onPress={() => edit()} />}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <IconButton icon="back" label={t('date.previous')} onPress={() => setDate(addMonths(date, -1))} />
+        <IconButton icon="previous" label={t('date.previous')} onPress={() => setDate(addMonths(date, -1))} />
         <Text variant="heading" align="center" accessibilityLiveRegion="polite" style={{ flex: 1 }}>
           {t(`month.${Number(month.slice(5))}` as TextKey)} {digits(month.slice(0, 4))}
         </Text>

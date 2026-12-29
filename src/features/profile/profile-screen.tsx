@@ -61,7 +61,7 @@ function ProfileForm({ row, onNameChanged }: { row: ProfileRow; onNameChanged: (
   return (
     <>
       <Card style={{ alignItems: 'center', gap: space.m }}>
-        <Avatar fileName={photo?.local_path} size={96} />
+        <Avatar fileName={photo?.local_path} size={96} tinted />
         <Button size="small" kind="secondary" icon="image" label={t('profile.photo')} onPress={changePhoto} />
       </Card>
       <Card style={{ gap: space.l }}>

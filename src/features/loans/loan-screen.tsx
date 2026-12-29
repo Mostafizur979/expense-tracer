@@ -114,7 +114,7 @@ function Loan({ loan }: { loan: LoanRow }) {
           onPress={() => router.push({ pathname: '/contact/[id]', params: { id: loan.contact_id } })}
         />
         {loan.loan_date && <ListRow title={day(loan.loan_date)} subtitle={t('loan.date')} leading={<EntityIcon icon="calendar" color="blue" />} />}
-        <ListRow title={day(loan.due_date)} subtitle={t(given ? 'loan.collectBy' : 'loan.repayBy')} leading={<EntityIcon icon="bell" color="amber" />} />
+        <ListRow title={day(loan.due_date)} subtitle={t(given ? 'loan.collectBy' : 'loan.repayBy')} leading={<EntityIcon icon="due" color="amber" />} />
         {!!loan.note && <Text color="textSecondary">{loan.note}</Text>}
       </Card>
       <Card>

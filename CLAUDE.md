@@ -7,7 +7,8 @@ Personal expense tracker for Android and iOS (Expo SDK 58, React Native, TypeScr
 ## Current status
 
 - **Sprints 1 to 10 are code complete (2026-12-28).** Sprints 11 and 12 are done as far as possible without a phone, a JDK and the owner's accounts. `docs/RELEASE_GUIDE.md` has the remaining steps in order.
-- **Not verified yet:** anything on a phone (development build, encryption, camera, receipt files, login persistence, background sync, reminders, animation smoothness), a real Firebase project, image transfer, and the Firestore and Storage rules, whose tests need a JDK. Do not deploy the rules before `npm run test:rules` passes.
+- **Not verified yet:** anything on a phone (development build, encryption, camera, receipt files, login persistence, background sync, reminders, animation smoothness), sync between two real devices, image transfer and the Storage rules, which have no test run yet. The Firestore rules passed their tests and went online on 2026-12-29, and a first real sync from the browser preview worked. Run `npm run test:rules` before every deployment of them.
+- The first test APK was built on 2026-12-28 (EAS profile `preview`, remote signing key) and has not been tried on a phone. `.easignore` must follow `.gitignore`, except that `.env` is uploaded.
 - Without Firebase configuration the app runs locally, and sync shows "Only on this phone".
 - The app ID `com.example.expensetracker` is a placeholder. `app.config.ts` refuses a production build until the owner chooses one and sets `extra.privacyUrl`.
 - Update this section when a sprint starts or ends.
@@ -72,7 +73,7 @@ Changing any of these needs the owner's explicit approval.
 
 ## Conventions
 
-Files kebab-case, components PascalCase, hooks `use-*.ts`, tests `*.test.ts` beside the source, `snake_case` in SQL, `camelCase` in Firestore. Import through `@/`. User-visible text goes in `src/i18n`, always in English and Bangla. Names of accounts and categories pass through `useName()`; colors, spacing, fonts and durations come from the theme. Tappable things use `Button` or `Touchable`.
+Files kebab-case, components PascalCase, hooks `use-*.ts`, tests `*.test.ts` beside the source, `snake_case` in SQL, `camelCase` in Firestore. Import through `@/`. User-visible text goes in `src/i18n`, always in English and Bangla. Names of accounts and categories pass through `useName()`; colors, spacing, fonts and durations come from the theme. Tappable things use `Button` or `Touchable`. Icons come from `scripts/make-icons.mjs`. The theme color can be any color, so text on it uses `onHero` or `onFill`, never white.
 
 ## Commands
 
@@ -82,6 +83,6 @@ Files kebab-case, components PascalCase, hooks `use-*.ts`, tests `*.test.ts` bes
 | `npm test` | Or `npx jest --selectProjects logic` (seconds, Node) and `ui` (jest-expo) |
 | `npx expo start --web` | Browser preview for looking at screens. Development only: unencrypted and never shipped |
 | `npm run test:auth` | Sign-in against the local emulator |
-| `npm run test:rules` | Firestore rules; needs JDK 21 |
+| `npm run test:rules` | Firestore rules; needs Java 21 on the PATH |
 
 SQLCipher does not exist in Expo Go, where the encryption key is silently ignored. Check anything about encryption in a development build. The development machine runs Windows, so iOS builds go through EAS.

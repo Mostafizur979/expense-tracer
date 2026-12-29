@@ -18,7 +18,7 @@ export function AuthFrame({ title, body, children }: { title: string; body: stri
       automaticallyAdjustKeyboardInsets
       contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + space.xxl }}>
       <View style={{ alignItems: 'center', gap: space.s, padding: space.xl }}>
-        <View style={{ padding: space.l, borderRadius: radius.pill, backgroundColor: '#FFFFFF' }}>
+        <View style={{ padding: space.l, borderRadius: radius.pill, backgroundColor: colors.onHero }}>
           <Icon name="wallet" size={40} color="hero" />
         </View>
         <Text variant="title" color="onHero" align="center" accessibilityRole="header">

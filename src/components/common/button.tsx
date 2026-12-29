@@ -27,7 +27,7 @@ type Props = {
 };
 
 const look = (colors: Colors): Record<ButtonKind, { front: ColorName; back: string; border?: string }> => ({
-  primary: { front: 'onPrimary', back: colors.primary },
+  primary: { front: 'onFill', back: colors.fill },
   secondary: { front: 'primary', back: colors.primarySoft },
   outline: { front: 'primary', back: 'transparent', border: colors.primary },
   ghost: { front: 'primary', back: 'transparent' },
