@@ -8,7 +8,7 @@ Personal expense tracker for Android and iOS (Expo SDK 58, React Native, TypeScr
 
 - **Sprints 1 to 10 are code complete (2026-12-28).** Sprints 11 and 12 are done as far as possible without a phone, a JDK and the owner's accounts. `docs/RELEASE_GUIDE.md` has the remaining steps in order.
 - **Not verified yet:** anything on a phone (development build, encryption, camera, receipt files, login persistence, background sync, reminders, animation smoothness), sync between two real devices, image transfer and the Storage rules, which have no test run yet. The Firestore rules passed their tests and went online on 2026-12-29, and a first real sync from the browser preview worked. Run `npm run test:rules` before every deployment of them.
-- The first test APK was built on 2026-12-28 (EAS profile `preview`, remote signing key) and has not been tried on a phone. `.easignore` must follow `.gitignore`, except that `.env` is uploaded.
+- Test APKs come from the EAS profile `preview` with a remote signing key and a rising version code. The latest is build 3 (2026-12-29). No phone results are recorded yet. `.easignore` must follow `.gitignore`, except that `.env` is uploaded.
 - Without Firebase configuration the app runs locally, and sync shows "Only on this phone".
 - The app ID `com.example.expensetracker` is a placeholder. `app.config.ts` refuses a production build until the owner chooses one and sets `extra.privacyUrl`.
 - Update this section when a sprint starts or ends.

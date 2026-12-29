@@ -44,6 +44,7 @@ export function SettingsScreen({ onLogout }: { onLogout: Leave }) {
       ))}
       <Card>
         {!!privacyUrl && <ListRow title={t('settings.privacy')} leading={<Icon name="lock" color="primary" />} chevron onPress={() => void openBrowserAsync(privacyUrl)} />}
+        <ListRow title={t('author.title')} leading={<Icon name="info" color="primary" />} chevron onPress={() => router.push('/author')} />
         <ListRow title={t('logout.title')} leading={<Icon name="logout" color="danger" />} onPress={() => leave(false)} />
       </Card>
       <Text variant="caption" color="textSecondary" align="center">

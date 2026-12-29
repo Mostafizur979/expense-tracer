@@ -65,6 +65,10 @@ const ICONS = {
   check: 'check_circle',
   selected: 'check',
   empty: 'inbox',
+  info: 'info',
+  code: 'code',
+  link: 'open_in_new',
+  award: 'emoji_events',
   // Accounts and categories
   cash: 'payments',
   bank: 'account_balance',

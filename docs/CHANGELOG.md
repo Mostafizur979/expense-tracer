@@ -14,6 +14,7 @@ Newest first. One entry per user-visible or architectural change.
 - 2026-12-28: New look: vivid magenta by default, sliding balance pill, four icons per row, one button standard, and animations for presses, pages, sheets and dialogs.
 
 ### Added
+- 2026-12-29: A page about the author, opened from Settings and the login screen.
 - 2026-12-29: The Firestore rules are online in the owner's project (region `africa-south1`), and records sync to it.
 - 2026-12-29: Any color as the theme color, with a picker, a color code and a preview in light and dark.
 - 2026-12-28: First installable test APK (1.0.0, version code 1), built with `npx eas-cli@latest build -p android -e preview`. `.easignore` replaces `.gitignore` for the upload so that `.env` reaches the build.

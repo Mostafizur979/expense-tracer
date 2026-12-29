@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { Button } from '@/components/common/button';
 import { FieldError } from '@/components/forms/field-frame';
 import { TextField } from '@/components/forms/text-field';
+import { AUTHOR_NAME } from '@/constants/author';
 import { useT } from '@/i18n';
 import { space } from '@/theme/tokens';
 
@@ -29,6 +30,7 @@ export function LoginScreen() {
       <Button label={t('login.submit')} loading={busy} onPress={() => submit((auth, v) => auth.login(v.email, v.password))} />
       <Button kind="outline" label={t('login.register')} onPress={() => router.push('/register')} />
       {__DEV__ && !isFirebaseConfigured() && <Button kind="ghost" size="small" label={t('login.dev')} onPress={enterWithoutAccount} />}
+      <Button kind="ghost" size="small" label={t('author.open', { name: AUTHOR_NAME })} onPress={() => router.push('/author')} />
     </AuthFrame>
   );
 }

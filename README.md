@@ -9,3 +9,7 @@ npm test
 ```
 
 Without Firebase, use "Continue without an account" on the login screen. Copy `.env.example` to `.env.local` when a project exists. Documentation starts at [docs/README.md](docs/README.md).
+
+## Author
+
+**Mostafizur Rahman**, Software Engineer, Dhaka, Bangladesh · [GitHub](https://github.com/Mostafizur979) · [LinkedIn](https://www.linkedin.com/in/mostafizur-rahman-206ba722b)

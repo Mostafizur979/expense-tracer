@@ -19,6 +19,7 @@ import { useSession } from '@/store/session';
 import { AccountsScreen } from './accounts/accounts-screen';
 import { EditAccountScreen } from './accounts/edit-account-screen';
 import { DeleteAccountScreen } from './auth/delete-account-screen';
+import { AuthorScreen } from './author/author-screen';
 import { BudgetsScreen } from './budgets/budgets-screen';
 import { EditBudgetScreen } from './budgets/edit-budget-screen';
 import { CategoriesScreen } from './categories/categories-screen';
@@ -71,6 +72,7 @@ const SCREENS: [name: string, element: ReactElement, ready: keyof typeof en][] =
   ['loan', <LoanFormScreen key="s" direction="provided" />, 'loan.collectBy'],
   ['profile', <ProfileScreen key="s" onNameChanged={async () => {}} />, 'profile.photo'],
   ['sync', <SyncScreen key="s" />, 'sync.nothing'],
+  ['author', <AuthorScreen key="s" />, 'author.awards'],
   ['delete account', <DeleteAccountScreen key="s" />, 'delete.warning'],
 ];
 

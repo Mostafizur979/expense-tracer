@@ -92,6 +92,8 @@ export default function RootLayout() {
         <Stack.Protected guard={!signedIn}>
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
+        {/* Also open before signing in. */}
+        <Stack.Screen name="author" options={{ animation: 'slide_from_right' }} />
       </Stack>
       <FeedbackHost />
     </>
