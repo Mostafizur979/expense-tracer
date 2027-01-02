@@ -35,7 +35,7 @@ import { AppearanceScreen } from './settings/appearance-screen';
 import { DataScreen } from './settings/data-screen';
 import { GeneralScreen } from './settings/general-screen';
 import { NotificationSettingsScreen } from './settings/notification-settings-screen';
-import { SettingsScreen } from './settings/settings-screen';
+import { SettingsDrawer } from './settings/settings-drawer';
 import { SyncScreen } from './sync/sync-screen';
 import { EntryScreen } from './transactions/entry-screen';
 import { HistoryScreen } from './transactions/history-screen';
@@ -49,12 +49,12 @@ jest.mock('./auth/session', () => ({ isFirebaseConfigured: () => true }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), canGoBack: () => false }, usePreventRemove: () => () => {} }));
 
 /** Every screen, with a word that shows its data has arrived. */
-const SCREENS: [name: string, element: ReactElement, ready: keyof typeof en][] = [
+const SCREENS: [name: string, element: ReactElement, ready: keyof typeof en | 'Karim'][] = [
   ['home', <HomeScreen key="s" action={<NotificationBell />} />, 'budget.title'],
   ['history', <HistoryScreen key="s" />, 'name.food'],
   ['loans', <LoansScreen key="s" />, 'loanStatus.active'],
   ['reports', <ReportsScreen key="s" />, 'report.cashFlow'],
-  ['settings', <SettingsScreen key="s" onLogout={async () => {}} />, 'settings.data'],
+  ['settings', <SettingsDrawer key="s" visible onClose={() => {}} onLogout={async () => {}} />, 'settings.data'],
   ['appearance', <AppearanceScreen key="s" />, 'settings.size'],
   ['general', <GeneralScreen key="s" />, 'settings.currencyLocked'],
   ['notification settings', <NotificationSettingsScreen key="s" />, 'notifications.permission.refused'],
@@ -65,7 +65,7 @@ const SCREENS: [name: string, element: ReactElement, ready: keyof typeof en][] =
   ['accounts', <AccountsScreen key="s" />, 'name.cash'],
   ['edit account', <EditAccountScreen key="s" />, 'field.accountType'],
   ['categories', <CategoriesScreen key="s" />, 'name.food'],
-  ['contacts', <ContactsScreen key="s" />, 'contacts.search'],
+  ['contacts', <ContactsScreen key="s" />, 'Karim'],
   ['expense', <EntryScreen key="s" kind="expense" />, 'field.category'],
   ['transfer', <EntryScreen key="s" kind="transfer" />, 'field.fee'],
   ['voucher', <VoucherScreen key="s" />, 'voucher.debitAccount'],
@@ -107,7 +107,7 @@ function unnamed(node: Node | string, found: string[] = []): string[] {
 describe.each(['en', 'bn'] as const)('%s', (language) => {
   test.each(SCREENS)('%s opens, and everything on it has a name', async (_, element, ready) => {
     usePreferences.setState({ language, fontScale: 1.3 });
-    const text = (language === 'bn' ? bn : en)[ready];
+    const text = ready === 'Karim' ? ready : (language === 'bn' ? bn : en)[ready];
     const view = await render(
       <SafeAreaProvider initialMetrics={{ frame: { x: 0, y: 0, width: 360, height: 740 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } }}>{element}</SafeAreaProvider>
     );

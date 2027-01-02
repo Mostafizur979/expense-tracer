@@ -19,7 +19,9 @@ export const PALETTE_NAMES = Object.keys(PALETTES) as [PaletteName, ...PaletteNa
 
 const SEMANTIC = {
   light: {
-    background: '#F6F7F9',
+    background: '#FFFFFF',
+    /** Round spots behind icons that lie on the background. */
+    soft: '#F5F5F7',
     surface: '#FFFFFF',
     text: '#111827',
     textSecondary: '#4B5563',
@@ -34,6 +36,7 @@ const SEMANTIC = {
   },
   dark: {
     background: '#0E1116',
+    soft: '#181C23',
     surface: '#181C23',
     text: '#F1F5F9',
     textSecondary: '#A7B0BE',
@@ -111,6 +114,15 @@ export function colorsFor(scheme: Scheme, palette: PaletteName | 'custom', custo
     /** The large header keeps the chosen color in both schemes. Its text is white, or black on a light color. */
     hero: hero as string,
     onHero: textOn(hero),
+    /** Text and icons on a white button in the header. */
+    heroInk: textOn(hero) === '#FFFFFF' ? '#1F2937' : '#FFFFFF',
+    /** Laid over the header color. It moves away from the text color, so text stays readable. */
+    heroShade: textOn(hero) === '#FFFFFF' ? '#00000033' : '#FFFFFF59',
+    /** Messages look the same in both schemes, like the camera cutout they grow from. */
+    island: '#0B0D12',
+    onIsland: '#FFFFFF',
+    islandGood: SEMANTIC.dark.income,
+    islandBad: SEMANTIC.dark.danger,
     /** On the black background behind a photo. */
     onPhoto: '#FFFFFF',
   };
@@ -120,11 +132,20 @@ export type Colors = ReturnType<typeof colorsFor>;
 export type ColorName = keyof Colors;
 
 export const space = { xxs: 2, xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, huge: 64 } as const;
-export const radius = { control: 12, card: 16, sheet: 24, pill: 999 } as const;
+export const radius = { control: 8, card: 10, sheet: 16, pill: 999 } as const;
 export const MIN_TARGET = 48;
 
 /** Durations in milliseconds. Every animation uses these and follows the phone's reduced-motion setting. */
-export const motion = { press: 90, quick: 160, standard: 240, stagger: 35 } as const;
+export const motion = {
+  press: 90,
+  quick: 160,
+  standard: 240,
+  stagger: 35,
+  /** How long a dangerous button is held. */
+  hold: 800,
+  /** For what a finger can throw or what changes shape. Settles with almost no overshoot. */
+  spring: { stiffness: 320, damping: 30, mass: 1 },
+} as const;
 export const MAX_CONTENT_WIDTH = 800;
 
 export const TEXT_STYLES = {

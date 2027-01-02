@@ -1,7 +1,14 @@
 import * as Haptics from 'expo-haptics';
 import { create } from 'zustand';
 
-export type ConfirmRequest = { title: string; body?: string; confirmLabel: string; danger?: boolean };
+export type ConfirmRequest = {
+  title: string;
+  body?: string;
+  confirmLabel: string;
+  danger?: boolean;
+  /** Only for money records and for losing all data: a panel with these facts, answered by holding a button. */
+  hold?: { label: string; value: string }[];
+};
 export type MessageKind = 'success' | 'error';
 
 type State = {
@@ -33,7 +40,7 @@ export function confirm(request: ConfirmRequest): Promise<boolean> {
 
 let count = 0;
 
-/** A short message at the bottom of the screen, with a light tap from the phone where it has one. */
+/** A short message at the top of the screen, with a light tap from the phone where it has one. */
 export function notify(text: string, kind: MessageKind = 'success'): void {
   useFeedback.setState({ message: { id: ++count, text, kind } });
   const type = kind === 'success' ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error;

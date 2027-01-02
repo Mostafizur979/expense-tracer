@@ -9,7 +9,6 @@ import { MessageState } from '@/components/common/message-state';
 import { MoneyText } from '@/components/common/money-text';
 import { SkeletonRows } from '@/components/common/skeleton';
 import { Text } from '@/components/common/text';
-import { TextField } from '@/components/forms/text-field';
 import { Screen } from '@/components/layout/screen';
 import { allContacts, type ContactRow } from '@/database/repositories/contacts';
 import { minor } from '@/domain/money';
@@ -40,8 +39,11 @@ export function ContactsScreen() {
   const active = shown.filter((c) => !c.archived_at);
   const archived = shown.filter((c) => c.archived_at);
   return (
-    <Screen title={t('contacts.title')} leave="back" action={<IconButton icon="add" label={t('contact.add')} color="onHero" onPress={add} />}>
-      {!!rows?.length && <TextField label={t('contacts.search')} value={text} onChangeText={setText} autoCorrect={false} />}
+    <Screen
+      title={t('contacts.title')}
+      leave="back"
+      search={rows?.length ? { label: t('contacts.search'), value: text, onChange: setText } : undefined}
+      action={<IconButton icon="add" label={t('contact.add')} color="onHero" onPress={add} />}>
       <Card>
         {!rows && <SkeletonRows />}
         {rows?.length === 0 && (

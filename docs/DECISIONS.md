@@ -109,3 +109,12 @@ They happen while the user is saving an expense, so a system notification would 
 
 ### D-28 Any theme color, with readable text
 The user can pick any color. The header and filled buttons use it exactly, with white or black text on it. Small text and icons take its nearest shade with a contrast of 4.5. The choice stays on the device (D-24).
+
+### D-29 Our own tab bar instead of the system's
+One bar looks the same on both platforms, and the browser preview shows the real one. It is full width with a thin top border, line icons, a filled icon for the open tab, and the header color behind the phone's own navigation. This replaces the note about the tab bar in D-27. A floating glass pill was tried first and rejected by the owner on 2027-01-02.
+
+### D-30 bKash layout, blur and physical motion
+Requested by the owner on 2027-01-02: ten interaction principles, listed in DESIGN_SYSTEM section 4, and the look of the bKash app, from two screenshots. We follow its structure and measurements: flat header, white round header buttons, small radii with thin borders, a round content sheet only on Home, shortcuts that blur out into "Show more", a side menu, and a confirmation panel with an arch to hold. As in D-21, its logo, exact pink and artwork stay out; the arch shows our wallet icon and the header our own skyline. `expo-blur` is new and native, so it needs a new build. Blur needs Android 12; older versions show a plain fade.
+
+### D-31 Settings is a menu, not a tab
+The owner asked for a drawer that does not cover the page. It opens from Home, as in bKash. **Cost:** from another tab, settings are one tap further away. Sync status moved into it, and the menu button counts open questions.

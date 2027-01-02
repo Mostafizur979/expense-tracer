@@ -20,7 +20,5 @@ name: Post a voucher and reverse it
     element: "Reverse"
 - tapOn: "Reverse"
 - assertVisible: "Reverse this voucher?"
-- tapOn:
-    text: "Reverse"
-    index: 1
+- longPressOn: "Tap and hold to confirm"
 - assertVisible: "Voucher reversed"

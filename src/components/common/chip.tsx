@@ -24,9 +24,9 @@ export function Chip({ label, selected, onPress, swatch, role = 'radio' }: Props
         alignItems: 'center',
         gap: space.s,
         paddingHorizontal: space.l,
-        borderRadius: radius.pill,
+        borderRadius: radius.control,
         // The border keeps its width, so choosing does not move the neighbors.
-        borderWidth: 1.5,
+        borderWidth: 1,
         borderColor: selected ? colors.primary : colors.divider,
         backgroundColor: selected ? colors.primarySoft : colors.surface,
       }}

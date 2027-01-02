@@ -12,8 +12,7 @@ import { TransactionRow } from '@/components/finance/transaction-row';
 import { DateField } from '@/components/forms/date-field';
 import { SelectField } from '@/components/forms/select-field';
 import { SwitchField } from '@/components/forms/switch-field';
-import { TextField } from '@/components/forms/text-field';
-import { Screen } from '@/components/layout/screen';
+import { Screen, useListPadding } from '@/components/layout/screen';
 import { type HistoryFilter, historyQuery, type HistoryRow, NO_FILTER } from '@/database/repositories/history';
 import { allAccounts, allCategories } from '@/database/repositories/ledger-accounts';
 import { formatDate, type LocalDate, toLocalDate } from '@/domain/dates';
@@ -43,6 +42,7 @@ type HistoryProps = {
 export function HistoryScreen({ base, title }: HistoryProps) {
   const start = { ...NO_FILTER, ...base };
   const exporting = useExport();
+  const padding = useListPadding();
   const t = useT();
   const digits = useDigits();
   const format = usePreferences((s) => s.dateFormat);
@@ -57,17 +57,17 @@ export function HistoryScreen({ base, title }: HistoryProps) {
   const { text, ...rest } = filter;
   const active = Object.entries(rest).filter(([key, value]) => value !== start[key as keyof HistoryFilter]).length;
 
-  const header = (
-    <View style={{ paddingVertical: space.m, gap: space.s }}>
-      <TextField label={t('history.search')} value={text} onChangeText={(next) => change({ text: next })} autoCorrect={false} />
-      {active > 0 && <Button size="small" kind="secondary" label={digits(t('history.clear', { count: active }))} onPress={() => change({ ...start, text })} />}
+  const header = active > 0 ? (
+    <View style={{ paddingBottom: space.s }}>
+      <Button size="small" kind="secondary" label={digits(t('history.clear', { count: active }))} onPress={() => change({ ...start, text })} />
     </View>
-  );
+  ) : undefined;
   return (
     <Screen
       title={title ?? t('tabs.transactions')}
       leave={base && 'back'}
       scroll={false}
+      search={{ label: t('history.search'), value: text, onChange: (next) => change({ text: next }) }}
       action={
         <View style={{ flexDirection: 'row' }}>
           <IconButton icon="share" label={t('export.csv')} color="onHero" disabled={exporting.busy} onPress={() => exporting.csv(filter)} />
@@ -78,7 +78,7 @@ export function HistoryScreen({ base, title }: HistoryProps) {
         data={withDates(rows ?? [])}
         keyExtractor={(item) => item.key}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: space.l, paddingBottom: space.huge }}
+        contentContainerStyle={[{ paddingHorizontal: space.l }, padding]}
         ListHeaderComponent={header}
         ListEmptyComponent={
           error ? (

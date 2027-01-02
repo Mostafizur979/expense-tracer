@@ -9,16 +9,16 @@ Tokens and components are in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ## 2. Navigation
 
-Bottom tabs: Home, Transactions, Loans, Reports, Settings. Entry forms open as modals above the tabs, so closing one returns to where the user was. Accounts, categories, contacts and budgets are reached from Home and Settings.
+Bottom tabs, full width: Home, Transactions, Loans, Reports. The menu button on Home opens a drawer from the right that covers at most 80% of the page: sync, profile, lists, settings, log out. Entry forms open as modals above the tabs, so closing one returns to where the user was. Accounts, categories, contacts and budgets are reached from Home and the menu.
 
 ## 3. Home
 
 Top to bottom:
 
-1. Name, photo, sync indicator with the number of open questions; notification bell with the number of new reminders
+1. Name, photo; notification bell with the number of new reminders; menu button with the number of open sync questions
 2. Balance pill in the colored header: "Tap to see balance", hidden again at each start
-3. Quick actions, 4 × 2: Add Income, Add Expense, Transfer, Journal Voucher, Receive Loan, Provide Loan, Accounts, Contacts
-4. Accounts, as a horizontal row of cards
+3. Quick actions, 4 × 2: Add Income, Add Expense, Transfer, Journal Voucher, Receive Loan, Provide Loan, Accounts, Contacts. "Show more" uncovers a blurred third row: Budgets, Categories, Journal vouchers, Reminders
+4. Accounts, as a horizontal row of tiles in their own color
 5. This month: income, expense, savings
 6. The last six months as a chart
 7. The three fullest budgets
@@ -52,7 +52,7 @@ The form keeps its content if the app goes to the background. Leaving a transact
 | Needs review | Badge leading to the review list |
 | Success | Confirmation and light haptic |
 | Validation | Under the field, after leaving it or on submit; focus moves to the first error |
-| Confirmation | Only for deletes, write-offs, logout with unsynced changes, and account deletion |
+| Confirmation | A dialog with two buttons. Deleting money records or all data uses a panel with the facts and a button to hold. Only for deletes, write-offs, logout with unsynced changes, and account deletion |
 
 ## 7. Accessibility
 

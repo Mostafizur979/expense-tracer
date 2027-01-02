@@ -12,7 +12,6 @@ import { Segmented } from '@/components/common/segmented';
 import { SkeletonRows } from '@/components/common/skeleton';
 import { Text } from '@/components/common/text';
 import { LoanItem, statusOf } from '@/components/finance/loan-row';
-import { TextField } from '@/components/forms/text-field';
 import { Screen } from '@/components/layout/screen';
 import { allLoans, type LoanRow } from '@/database/repositories/loans';
 import { LOAN_STATUSES, type LoanDirection, type LoanStatus } from '@/domain/loans';
@@ -43,6 +42,7 @@ export function LoansScreen() {
   return (
     <Screen
       title={t('tabs.loans')}
+      search={{ label: t('loan.search'), value: text, onChange: setText }}
       action={<IconButton icon="contacts" label={t('contacts.title')} color="onHero" onPress={() => router.push('/contact')} />}>
       <Card style={{ flexDirection: 'row', gap: space.l }}>
         {(['provided', 'received'] as const).map((d) => (
@@ -70,7 +70,6 @@ export function LoansScreen() {
           { value: 'received', label: t('loan.iBorrowed') },
         ]}
       />
-      <TextField label={t('loan.search')} value={text} onChangeText={setText} autoCorrect={false} />
       <View accessibilityRole="radiogroup" accessibilityLabel={t('field.status')} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.s }}>
         {LOAN_STATUSES.filter((s) => s !== 'overpaid' || rows?.some((l) => statusOf(l) === s)).map((s) => (
           <Chip key={s} label={t(`loanStatus.${s}`)} selected={status === s} onPress={() => setStatus(status === s ? null : s)} />

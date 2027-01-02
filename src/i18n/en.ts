@@ -4,7 +4,7 @@ export const en = {
   'tabs.transactions': 'Transactions',
   'tabs.loans': 'Loans',
   'tabs.reports': 'Reports',
-  'tabs.settings': 'Settings',
+  'menu.title': 'Menu',
 
   'home.greeting': 'Welcome',
   'home.showBalance': 'Tap to see balance',
@@ -70,7 +70,9 @@ export const en = {
   'common.restore': 'Restore',
   'common.restored': 'Restored',
   'common.more': 'Show more',
+  'common.less': 'Show less',
   'common.cancel': 'Cancel',
+  'common.hold': 'Tap and hold to confirm',
   'discard.ask': 'Leave without saving?',
   'discard.body': 'What you entered here will be lost.',
   'discard.confirm': 'Leave',

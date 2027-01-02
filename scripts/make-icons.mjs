@@ -43,6 +43,7 @@ const ICONS = {
   next: 'chevron_right',
   down: 'expand_more',
   close: 'close',
+  menu: 'menu',
   // Settings and states
   person: 'person',
   contacts: 'contacts',
@@ -101,18 +102,25 @@ const ICONS = {
   gift: 'redeem',
   other: 'more_horiz',
 };
+/** The same shapes as lines, for tabs that are not open. */
+const OUTLINED = { homeOutline: 'home', transactionsOutline: 'receipt_long', loansOutline: 'handshake', reportsOutline: 'bar_chart' };
 
 const file = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const codes = JSON.parse(readFileSync(file('node_modules/expo-symbols/src/android/symbols.json'), 'utf8'));
-const font = readFileSync(file('node_modules/@expo-google-fonts/material-symbols/400Regular_Filled/MaterialSymbols_400Regular_Filled.ttf'));
+const read = (style) => readFileSync(file(`node_modules/@expo-google-fonts/material-symbols/${style}/MaterialSymbols_${style}.ttf`));
 
-const tables = {};
-for (let i = 0; i < font.readUInt16BE(4); i++) {
-  const at = 12 + i * 16;
-  tables[font.toString('latin1', at, at + 4)] = font.readUInt32BE(at + 8);
+let font, tables, unitsPerEm, longOffsets;
+function load(style) {
+  font = read(style);
+  tables = {};
+  for (let i = 0; i < font.readUInt16BE(4); i++) {
+    const at = 12 + i * 16;
+    tables[font.toString('latin1', at, at + 4)] = font.readUInt32BE(at + 8);
+  }
+  unitsPerEm = font.readUInt16BE(tables.head + 18);
+  longOffsets = font.readInt16BE(tables.head + 50) === 1;
 }
-const unitsPerEm = font.readUInt16BE(tables.head + 18);
-const longOffsets = font.readInt16BE(tables.head + 50) === 1;
+load('400Regular_Filled');
 
 function glyphIndex(code) {
   const { cmap } = tables;
@@ -211,7 +219,10 @@ export function iconPath(name) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const lines = Object.entries(ICONS).map(([key, name]) => `  ${key}: '${iconPath(name)}',`);
+  const write = (icons) => Object.entries(icons).map(([key, name]) => `  ${key}: '${iconPath(name)}',`);
+  const lines = write(ICONS);
+  load('400Regular');
+  lines.push(...write(OUTLINED));
   writeFileSync(
     file('src/constants/icon-paths.ts'),
     `/** Made by scripts/make-icons.mjs; do not edit. Shapes from Material Symbols by Google, Apache License 2.0. */\nexport const ICON_PATHS = {\n${lines.join('\n')}\n} as const;\n`

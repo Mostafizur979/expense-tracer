@@ -30,16 +30,21 @@ import { minor } from '@/domain/money';
 import { fillBuckets } from '@/domain/periods';
 import { type TextKey, useDigits, useMoney, useName, useT } from '@/i18n';
 import { useLive } from '@/store/use-live';
-import { space } from '@/theme/tokens';
+import { mix } from '@/theme/color';
+import { entityColor, space } from '@/theme/tokens';
+import { useTheme } from '@/theme/use-theme';
 
 import { BalancePill } from './balance-pill';
 import { QuickActions } from './quick-actions';
+import { Skyline } from './skyline';
 
 const ZERO = minor(0);
+const ACCOUNT_WIDTH = 156;
 
 /** `notice` is shown above everything else, such as the reminder to verify the email. */
 export function HomeScreen({ notice, action }: { notice?: ReactNode; action?: ReactNode }) {
   const t = useT();
+  const { colors, scheme } = useTheme();
   const money = useMoney();
   const name = useName();
   const [visible, setVisible] = useState(false);
@@ -66,10 +71,10 @@ export function HomeScreen({ notice, action }: { notice?: ReactNode; action?: Re
   const hero = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.m }}>
       <Touchable scaleTo={0.92} onPress={() => router.push('/profile')} accessibilityRole="button" accessibilityLabel={t('profile.title')}>
-        <Avatar id={photo?.id} fileName={photo?.local_path} />
+        <Avatar id={photo?.id} fileName={photo?.local_path} size={46} />
       </Touchable>
       <View style={{ flex: 1, gap: space.xs }}>
-        <Text variant="heading" color="onHero" accessibilityRole="header" numberOfLines={1}>
+        <Text variant="label" color="onHero" accessibilityRole="header" numberOfLines={1}>
           {person?.full_name || t('home.greeting')}
         </Text>
         <BalancePill value={total} visible={visible} onToggle={() => setVisible(!visible)} />
@@ -78,10 +83,17 @@ export function HomeScreen({ notice, action }: { notice?: ReactNode; action?: Re
   );
 
   return (
-    <Screen hero={hero} action={action}>
+    <Screen hero={hero} action={action} art={<Skyline />}>
       {notice}
       <QuickActions />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.m }}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        // A flick ends on the start of a card, and the row runs to both edges of the screen.
+        decelerationRate="fast"
+        snapToInterval={ACCOUNT_WIDTH + space.m}
+        style={{ marginHorizontal: -space.l }}
+        contentContainerStyle={{ gap: space.m, paddingHorizontal: space.l, paddingVertical: space.xs }}>
         {accounts
           .filter((a) => !a.archived_at)
           .map((a) => (
@@ -90,12 +102,12 @@ export function HomeScreen({ notice, action }: { notice?: ReactNode; action?: Re
               onPress={() => router.push({ pathname: '/account/[id]', params: { id: a.id } })}
               accessibilityRole="button"
               accessibilityLabel={name(a.name)}>
-              <Card style={{ minWidth: 148, gap: space.xs }}>
+              <Card style={{ width: ACCOUNT_WIDTH, gap: space.xs, backgroundColor: mix(colors.surface, entityColor(a.color, scheme), 0.07) }}>
                 <EntityIcon icon={a.icon} color={a.color} size={36} />
                 <Text variant="label" color="textSecondary" numberOfLines={1}>
                   {name(a.name)}
                 </Text>
-                <MoneyText value={a.balance_minor} hidden={!visible} weight={600} />
+                <MoneyText value={a.balance_minor} hidden={!visible} weight={600} numberOfLines={1} adjustsFontSizeToFit />
               </Card>
             </Touchable>
           ))}

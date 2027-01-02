@@ -10,6 +10,7 @@ Newest first. One entry per user-visible or architectural change.
 - 2026-12-28: Disabled buttons looked enabled. Rows without an action were announced as disabled buttons by screen readers.
 
 ### Changed
+- 2027-01-02: New look after the bKash app: flat header, full-width tabs with line icons, small corners with thin borders, and Home with a round content sheet, "Show more" shortcuts and tinted account tiles. Settings moved from a tab into a menu that slides in from the right. Search opens in the header, lists open from their field, sheets can be dragged closed, and messages grow from the top of the screen. Deleting a money record or all data shows its facts and a button to hold.
 - 2026-12-29: One filled icon set on all platforms. Clearer icons for income, expense, transfer, budgets, due dates, repayments and going to the previous month.
 - 2026-12-28: New look: vivid magenta by default, sliding balance pill, four icons per row, one button standard, and animations for presses, pages, sheets and dialogs.
 

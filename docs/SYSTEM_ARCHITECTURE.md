@@ -7,7 +7,7 @@ Versions marked "SDK" are resolved by `npx @expo/agent-cli install`. Reasons are
 | Concern | Choice | Decision |
 |---|---|---|
 | Framework | Expo SDK 58, React Native 0.88, TypeScript 6 strict (existing) | D-01 |
-| Navigation | Expo Router with native tabs (existing) | |
+| Navigation | Expo Router with our own tab bar (D-29) | |
 | Local database | `expo-sqlite` with SQLCipher, hand-written SQL | D-03, D-04 |
 | Backend | Firebase JS SDK: Auth, Firestore, Storage | D-02 |
 | App state | Zustand | D-13 |

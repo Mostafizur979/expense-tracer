@@ -8,7 +8,7 @@ Personal expense tracker for Android and iOS (Expo SDK 58, React Native, TypeScr
 
 - **Sprints 1 to 10 are code complete (2026-12-28).** Sprints 11 and 12 are done as far as possible without a phone, a JDK and the owner's accounts. `docs/RELEASE_GUIDE.md` has the remaining steps in order.
 - **Not verified yet:** anything on a phone (development build, encryption, camera, receipt files, login persistence, background sync, reminders, animation smoothness), sync between two real devices, image transfer and the Storage rules, which have no test run yet. The Firestore rules passed their tests and went online on 2026-12-29, and a first real sync from the browser preview worked. Run `npm run test:rules` before every deployment of them.
-- Test APKs come from the EAS profile `preview` with a remote signing key and a rising version code. The latest is build 3 (2026-12-29). No phone results are recorded yet. `.easignore` must follow `.gitignore`, except that `.env` is uploaded.
+- Test APKs come from the EAS profile `preview` with a remote signing key and a rising version code. Since 2027-01-02 they are built in the Expo account `mostafizur4130s-team`, which has its own signing key: an APK from there cannot update builds 1 to 4 of the account `mostafizur4130`, so those must be uninstalled after a sync. Build 5, started on 2027-01-02, is the first one there and has the new look (D-29 to D-31) with the native `expo-blur`. No phone results are recorded yet. `.easignore` must follow `.gitignore`, except that `.env` is uploaded.
 - Without Firebase configuration the app runs locally, and sync shows "Only on this phone".
 - The app ID `com.example.expensetracker` is a placeholder. `app.config.ts` refuses a production build until the owner chooses one and sets `extra.privacyUrl`.
 - Update this section when a sprint starts or ends.
@@ -73,7 +73,7 @@ Changing any of these needs the owner's explicit approval.
 
 ## Conventions
 
-Files kebab-case, components PascalCase, hooks `use-*.ts`, tests `*.test.ts` beside the source, `snake_case` in SQL, `camelCase` in Firestore. Import through `@/`. User-visible text goes in `src/i18n`, always in English and Bangla. Names of accounts and categories pass through `useName()`; colors, spacing, fonts and durations come from the theme. Tappable things use `Button` or `Touchable`. Icons come from `scripts/make-icons.mjs`. The theme color can be any color, so text on it uses `onHero` or `onFill`, never white.
+Files kebab-case, components PascalCase, hooks `use-*.ts`, tests `*.test.ts` beside the source, `snake_case` in SQL, `camelCase` in Firestore. Import through `@/`. User-visible text goes in `src/i18n`, always in English and Bangla. Names of accounts and categories pass through `useName()`; colors, spacing, fonts and durations come from the theme. Tappable things use `Button` or `Touchable`; a sliding thumb uses `useSlider`, and only deleting money records or all data uses `hold` of `confirm()`. Icons come from `scripts/make-icons.mjs`. The theme color can be any color, so text on it uses `onHero` or `onFill`, never white.
 
 ## Commands
 

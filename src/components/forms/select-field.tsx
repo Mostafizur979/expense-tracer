@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { View } from 'react-native';
+import { type ComponentRef, useRef, useState } from 'react';
+import { Keyboard, View } from 'react-native';
 
 import { EntityIcon } from '@/components/common/entity-icon';
 import { ListRow } from '@/components/common/list-row';
-import { Sheet } from '@/components/common/sheet';
+import { type Anchor, Menu } from '@/components/common/menu';
 import { Text } from '@/components/common/text';
 
 import { PickerButton } from './field-frame';
@@ -31,6 +31,15 @@ type Props<T extends string> = {
 
 export function SelectField<T extends string>({ label, value, options, onChange, placeholder, clearLabel, error }: Props<T>) {
   const [open, setOpen] = useState(false);
+  const field = useRef<ComponentRef<typeof View>>(null);
+  const [anchor, setAnchor] = useState<Anchor>({ x: 0, y: 0, width: 0, height: 0 });
+  const show = () => {
+    Keyboard.dismiss();
+    field.current?.measureInWindow((x, y, width, height) => {
+      setAnchor({ x, y, width, height });
+      setOpen(true);
+    });
+  };
   const selected = options.find((o) => o.value === value);
   const choose = (next: T | null) => {
     onChange(next);
@@ -39,16 +48,18 @@ export function SelectField<T extends string>({ label, value, options, onChange,
   const sections = [...new Set(options.map((o) => o.section))];
   return (
     <>
-      <PickerButton
-        label={label}
-        value={selected?.label ?? placeholder}
-        empty={!selected}
-        icon="down"
-        error={error}
-        leading={selected?.icon && <EntityIcon icon={selected.icon} color={selected.color} size={28} />}
-        onPress={() => setOpen(true)}
-      />
-      <Sheet visible={open} title={label} onClose={() => setOpen(false)}>
+      <View ref={field} collapsable={false}>
+        <PickerButton
+          label={label}
+          value={selected?.label ?? placeholder}
+          empty={!selected}
+          icon="down"
+          error={error}
+          leading={selected?.icon && <EntityIcon icon={selected.icon} color={selected.color} size={28} />}
+          onPress={show}
+        />
+      </View>
+      <Menu visible={open} anchor={anchor} label={label} onClose={() => setOpen(false)}>
         {clearLabel && <ListRow title={clearLabel} selected={!selected} onPress={() => choose(null)} />}
         {sections.map((section) => (
           <View key={section ?? ''}>
@@ -71,7 +82,7 @@ export function SelectField<T extends string>({ label, value, options, onChange,
               ))}
           </View>
         ))}
-      </Sheet>
+      </Menu>
     </>
   );
 }

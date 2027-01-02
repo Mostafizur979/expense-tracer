@@ -19,7 +19,7 @@ export function useLeave(onLogout: Leave) {
         title: t(removeData ? 'logout.removeAsk' : 'logout.ask'),
         body: body.filter(Boolean).join(' '),
         confirmLabel: t(removeData ? 'logout.removeConfirm' : 'logout.title'),
-        danger: removeData,
+        hold: removeData ? [] : undefined,
       });
       if (yes) await onLogout({ removeData }).catch(() => notify(t('auth.error.unknown'), 'error'));
     });

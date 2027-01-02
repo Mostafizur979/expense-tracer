@@ -74,7 +74,11 @@ function Loan({ loan }: { loan: LoanRow }) {
   const cancel = () =>
     run(async () => {
       const body = t('details.deleteBody', { amount: money(loan.principal_minor) });
-      if (!(await confirm({ title: t('loan.cancelAsk'), body, confirmLabel: t('common.delete'), danger: true }))) return;
+      const hold = [
+        { label: t('field.amount'), value: money(loan.principal_minor) },
+        { label: t(given ? 'loan.borrower' : 'loan.lender'), value: loan.contact_name },
+      ];
+      if (!(await confirm({ title: t('loan.cancelAsk'), body, confirmLabel: t('common.delete'), hold }))) return;
       const result = await post((confirmed) => cancelLoan(db, randomUUID(), loan, confirmed));
       if ('error' in result && result.error) return notify(result.error, 'error');
       if (!('id' in result)) return;

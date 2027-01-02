@@ -15,10 +15,15 @@ jest.mock('react-native-reanimated', () => {
     default: { View, createAnimatedComponent: (component) => component },
     useSharedValue: (initial) => useState(() => box(initial))[0],
     useAnimatedStyle: (style) => style(),
+    useDerivedValue: (value) => ({ get: value }),
     withTiming: (to, _options, done) => {
       done?.(true);
       return to;
     },
+    withSpring: (to) => to,
+    interpolate: (_value, _from, to) => to[to.length - 1],
+    interpolateColor: (_value, _from, to) => to[to.length - 1],
+    ReduceMotion: {},
     withRepeat: (value) => value,
     cancelAnimation: () => {},
     Easing: { out: (f) => f, in: (f) => f, cubic: (x) => x, quad: (x) => x, linear: (x) => x },
@@ -27,3 +32,8 @@ jest.mock('react-native-reanimated', () => {
     FadeOutDown: effect,
   };
 });
+jest.mock('react-native-gesture-handler', () => ({
+  usePanGesture: () => ({}),
+  GestureDetector: ({ children }) => children,
+  GestureHandlerRootView: require('react-native').View,
+}));

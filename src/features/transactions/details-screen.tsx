@@ -90,7 +90,12 @@ function Details({ row }: { row: HistoryRow }) {
         title: t(journal ? 'details.reverseAsk' : 'details.deleteAsk'),
         body: t('details.deleteBody', { amount: money(item.amount) }),
         confirmLabel: t(journal ? 'details.reverse' : 'common.delete'),
-        danger: true,
+        hold: [
+          { label: t('field.amount'), value: money(item.amount) },
+          { label: t('field.type'), value: t(`type.${item.type}`) },
+          { label: t('field.date'), value: digits(formatDate(row.txn_date, format)) },
+          ...(item.account ? [{ label: t('field.account'), value: name(item.account.name) }] : []),
+        ],
       });
       if (!yes) return;
       const result = await post((confirmed) => deleteTransaction(db, opId, row.id, confirmed));

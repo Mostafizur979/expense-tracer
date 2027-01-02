@@ -7,7 +7,7 @@ export const bn: Record<TextKey, string> = {
   'tabs.transactions': 'লেনদেন',
   'tabs.loans': 'ঋণ',
   'tabs.reports': 'রিপোর্ট',
-  'tabs.settings': 'সেটিংস',
+  'menu.title': 'মেনু',
 
   'home.greeting': 'স্বাগতম',
   'home.showBalance': 'ব্যালেন্স দেখুন',
@@ -126,7 +126,9 @@ export const bn: Record<TextKey, string> = {
   'common.restore': 'ফিরিয়ে আনুন',
   'common.restored': 'ফিরিয়ে আনা হয়েছে',
   'common.more': 'আরও দেখুন',
+  'common.less': 'কম দেখুন',
   'common.cancel': 'বাতিল',
+  'common.hold': 'নিশ্চিত করতে ট্যাপ করে ধরে রাখুন',
   'discard.ask': 'সেভ না করেই বের হবেন?',
   'discard.body': 'এখানে যা লিখেছেন, তা হারিয়ে যাবে।',
   'discard.confirm': 'বের হন',

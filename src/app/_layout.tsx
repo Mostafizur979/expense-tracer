@@ -3,6 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { Button } from '@/components/common/button';
 import { FeedbackHost } from '@/components/common/feedback-host';
@@ -83,7 +84,7 @@ export default function RootLayout() {
 
   const signedIn = status === 'signedIn';
   return (
-    <>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar style={colors.onHero === '#FFFFFF' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
         <Stack.Protected guard={signedIn}>
@@ -96,6 +97,6 @@ export default function RootLayout() {
         <Stack.Screen name="author" options={{ animation: 'slide_from_right' }} />
       </Stack>
       <FeedbackHost />
-    </>
+    </GestureHandlerRootView>
   );
 }
